@@ -2,13 +2,57 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Reyes Bohorquez Jeremy Alexander">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"rel="stylesheet"/>
     <link rel="stylesheet" href="../../globales/base.css">
     <link rel="stylesheet" href="reseñas.css">
-    <title>Inicio</title>
+    <title>Reseñas</title>
+    <style>
+        .filtros{
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            align-items:center;
+            gap:12px 24px;
+            padding:16px 0;
+        }
+
+        .grupo-filtro{
+            display:flex;
+            align-items:center;
+            gap:10px;
+        }
+
+        .filtros label{
+            font-family: var(--fuente-principal);
+            font-size:14px;
+            font-weight:700;
+            color:var(--cat-titulo);
+        }
+
+        .filtros select{
+            min-width:140px;
+            padding:10px 36px 10px 16px;
+            border:1px solid var(--cat-borde);
+            border-radius:999px;
+            background-color:var(--cat-fondo-caja);
+            color:var(--cat-texto);
+            font-family: var(--fuente-principal);
+            cursor:pointer;
+            appearance:none;
+            -webkit-appearance:none;
+            background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231F4D3A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat:no-repeat;
+            background-position:right 14px center;
+        }
+
+        .filtros select:focus{
+            outline:3px solid var(--color-turquesa-oscuro);
+            outline-offset:2px;
+        }
+    </style>
 </head>
 <body>
     <header class="header">
@@ -36,7 +80,157 @@
     </header>
 
     <main class="main">
-        <p>main</p>
+        <section class="hero">
+            <p class="etiqueta">Viajeros reales</p>
+            <h1>Historias que inspiran nuevos viajes</h1>
+            <p>Opiniones verificadas de quienes ya vivieron la experiencia.</p>
+        </section>
+
+        <section class="contenedor-resenas">
+            <!-- Formulario desplegable: se abre con el botón "Nueva reseña" -->
+            <section id="panel-nueva-resena" class="panel-resena" aria-labelledby="titulo-panel" hidden>
+                <div class="panel-encabezado">
+                    <h2 id="titulo-panel">Comparte tu experiencia</h2>
+                    <button type="button" id="btn-cerrar-panel" class="btn-cerrar" aria-label="Cerrar formulario">
+                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                            <path d="M6 6l12 12M18 6L6 18"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- novalidate: todas las validaciones se hacen con JavaScript -->
+                <form id="form-resena" class="formulario" novalidate>
+                    <input type="hidden" id="id-edicion" name="id-edicion">
+
+                    <div class="campo">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre">
+                        <span class="error" id="error-nombre" aria-live="polite"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="correo">Correo</label>
+                        <input type="text" id="correo" name="correo" placeholder="tu@correo.com" inputmode="email">
+                        <span class="error" id="error-correo" aria-live="polite"></span>
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <label for="viaje">Viaje reseñado</label>
+                        <select id="viaje" name="viaje">
+                            <option value="">Selecciona un viaje</option>
+                        </select>
+                        <span class="error" id="error-viaje" aria-live="polite"></span>
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <span class="etiqueta-grupo">Calificación</span>
+                        <div class="opciones" id="grupo-calificacion">
+                            <label><input type="radio" name="calificacion" value="1"> 1 ★</label>
+                            <label><input type="radio" name="calificacion" value="2"> 2 ★</label>
+                            <label><input type="radio" name="calificacion" value="3"> 3 ★</label>
+                            <label><input type="radio" name="calificacion" value="4"> 4 ★</label>
+                            <label><input type="radio" name="calificacion" value="5"> 5 ★</label>
+                        </div>
+                        <span class="error" id="error-calificacion" aria-live="polite"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="fecha">Fecha del viaje</label>
+                        <input type="date" id="fecha" name="fecha">
+                        <span class="error" id="error-fecha" aria-live="polite"></span>
+                    </div>
+
+                    <div class="campo">
+                        <span class="etiqueta-grupo">¿Lo recomendarías?</span>
+                        <div class="opciones" id="grupo-recomienda">
+                            <label><input type="radio" name="recomienda" value="Sí"> Sí</label>
+                            <label><input type="radio" name="recomienda" value="No"> No</label>
+                        </div>
+                        <span class="error" id="error-recomienda" aria-live="polite"></span>
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <span class="etiqueta-grupo">Aspectos destacados</span>
+                        <div class="opciones" id="grupo-aspectos">
+                            <label><input type="checkbox" name="aspectos" value="Atención"> Atención</label>
+                            <label><input type="checkbox" name="aspectos" value="Puntualidad"> Puntualidad</label>
+                            <label><input type="checkbox" name="aspectos" value="Precio"> Precio</label>
+                            <label><input type="checkbox" name="aspectos" value="Seguridad"> Seguridad</label>
+                        </div>
+                        <span class="error" id="error-aspectos" aria-live="polite"></span>
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <label for="comentario">Comentario</label>
+                        <textarea id="comentario" name="comentario" rows="4" placeholder="Cuéntanos tu experiencia (mínimo 20 caracteres)"></textarea>
+                        <span class="error" id="error-comentario" aria-live="polite"></span>
+                    </div>
+
+                    <!-- Mensaje general: el JS lo usa para errores -->
+                    <p id="mensaje-formulario" class="campo-completo" hidden></p>
+
+                    <div class="acciones">
+                        <button type="button" id="btn-cancelar" class="boton-secundario">Cancelar</button>
+                        <button type="submit" class="boton-principal">Publicar reseña</button>
+                    </div>
+                </form>
+            </section>
+            
+            <aside class="resumen">
+                <p class="puntaje">0.0</p>
+                <p class="estrellas">☆☆☆☆☆</p>
+                <p id="total-resenas">Basado en 0 reseñas</p>
+
+                <div class="barra" data-estrellas="5"><span>5</span><div class="pista"><div class="relleno" style="width:0%"></div></div><span class="cantidad">0</span></div>
+                <div class="barra" data-estrellas="4"><span>4</span><div class="pista"><div class="relleno" style="width:0%"></div></div><span class="cantidad">0</span></div>
+                <div class="barra" data-estrellas="3"><span>3</span><div class="pista"><div class="relleno" style="width:0%"></div></div><span class="cantidad">0</span></div>
+                <div class="barra" data-estrellas="2"><span>2</span><div class="pista"><div class="relleno" style="width:0%"></div></div><span class="cantidad">0</span></div>
+                <div class="barra" data-estrellas="1"><span>1</span><div class="pista"><div class="relleno" style="width:0%"></div></div><span class="cantidad">0</span></div>
+
+                <button id="btn-nueva-resena" class="boton-principal" type="button" aria-expanded="false" aria-controls="panel-nueva-resena">Nueva reseña</button>
+            </aside>
+
+            <div class="listado">
+                <h2 class="solo-lectores">Lista de reseñas</h2>
+
+                <p id="aviso-publicacion" class="mensaje-exito" role="status" hidden></p>
+
+                <div class="filtros">
+                    <div class="grupo-filtro">
+                        <label for="filtro-estrellas">Calificación</label>
+                        <select id="filtro-estrellas">
+                            <option value="todas">Todas</option>
+                            <option value="5">5 estrellas</option>
+                            <option value="4">4 estrellas</option>
+                            <option value="3">3 estrellas</option>
+                            <option value="2">2 estrellas</option>
+                            <option value="1">1 estrella</option>
+                        </select>
+                    </div>
+                    <div class="grupo-filtro">
+                        <label for="filtro-orden">Ordenar por</label>
+                        <select id="filtro-orden">
+                            <option value="recientes">Más recientes</option>
+                            <option value="antiguas">Más antiguas</option>
+                            <option value="mejores">Mejor calificadas</option>
+                            <option value="peores">Peor calificadas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p id="sin-resultados" class="sin-resultados" hidden>No hay reseñas con esa calificación.</p>
+
+                <div id="lista-resenas" class="lista-resenas"></div>
+
+                <div class="paginacion">
+                    <p id="contador-resenas" class="contador-resenas" aria-live="polite"></p>
+                    <div class="paginacion-botones">
+                        <button id="btn-ver-mas" class="boton-paginacion" type="button">Ver más reseñas</button>
+                        <button id="btn-ver-menos" class="boton-paginacion" type="button" hidden>Ver menos</button>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
     
     <footer class="footer" >
@@ -69,5 +263,7 @@
     </footer>
 
     <script src="../../globales/modoOscuro.js"></script>
+    <script src="../../CRUD/reseñas/reseñas.js"></script>
+    <script src="reseñas.js"></script>
 </body>
 </html>

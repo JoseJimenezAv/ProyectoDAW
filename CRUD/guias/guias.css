@@ -164,7 +164,7 @@ main{
 }
 
 .campo,
-.grupo-idiomas{
+.grupo{
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -172,12 +172,13 @@ main{
 }
 
 .campo label,
-.grupo-idiomas p{
+.grupo p{
     font-size: 11px;
     font-weight: 700;
 }
 
 .campo input,
+.campo select,
 #buscador{
     padding: 11px 12px;
     font-family: var(--fuente-principal);
@@ -189,6 +190,7 @@ main{
 }
 
 .campo input:focus,
+.campo select:focus,
 #buscador:focus{
     border-color: var(--color-turquesa-oscuro);
 }
@@ -308,3 +310,23 @@ td{
     text-align: center;
     color: var(--color-gris);
 }
+
+.error-campo{
+    font-size: 11px;
+    color: #C83D3D;
+}
+
+.campo input.campo-invalido,
+.campo select.campo-invalido{
+    border-color: #C83D3D;
+    background-color: #FEF6F5;
+}
+
+.mensaje-form{
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mensaje-form.error{ color: #C83D3D; }
+.mensaje-form.exito{ color: #348657; }

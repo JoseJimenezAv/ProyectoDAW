@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jimenez Aviles José Vicente">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"rel="stylesheet"/>
@@ -40,28 +40,61 @@
                         <h2 id="tituloForm">Nuevo viajero</h2>
                         <p class="subtitulo" id="subtituloForm">Completa todos los campos requeridos.</p>
     
-                        <form id="formViajero">
+                        <form id="formViajero" novalidate>
                             <input type="hidden" id="idViajero">
     
                             <div class="campo">
                                 <label for="nombre">Nombre completo</label>
-                                <input type="text" id="nombre" placeholder="Nombres y apellidos" required>
+                                <input type="text" id="nombre" placeholder="Nombres y apellidos">
+                                <small class="error-campo" id="error-nombre"></small>
                             </div>
 
                             <div class="campo">
                                 <label for="documento">Cédula</label>
-                                <input type="text" id="documento" maxlength="10" placeholder="Documento de identidad" required>
+                                <input type="text" id="documento" maxlength="10" placeholder="Documento de identidad">
+                                <small class="error-campo" id="error-documento"></small>
                             </div>                         
     
                             <div class="campo">
                                 <label for="correo">Correo</label>
-                                <input type="email" id="correo" placeholder="viajero@correo.com" required>
+                                <input type="email" id="correo" placeholder="viajero@correo.com">
+                                <small class="error-campo" id="error-correo"></small>
                             </div>
     
                             <div class="campo">
                                 <label for="telefono">Teléfono</label>
-                                <input type="tel" id="telefono" maxlength="10" placeholder="0990000000" required>
+                                <input type="tel" id="telefono" maxlength="10" placeholder="0990000000">
+                                <small class="error-campo" id="error-telefono"></small>
                             </div>
+
+                            <div class="campo">
+                                <label for="edad">Edad</label>
+                                <input type="number" id="edad" min="18" max="100" placeholder="Ej. 25">
+                                <small class="error-campo" id="error-edad"></small>
+                            </div>
+
+                            <div class="grupo-opciones">
+                                <p>Género</p>
+                                <div class="opciones">
+                                    <label class="opcion-check">
+                                        <input type="radio" name="genero" value="Femenino">
+                                        Femenino
+                                    </label>
+
+                                    <label class="opcion-check">
+                                        <input type="radio" name="genero" value="Masculino">
+                                        Masculino
+                                    </label>
+
+                                    <label class="opcion-check">
+                                        <input type="radio" name="genero" value="Otro">
+                                        Otro
+                                    </label>
+                                </div>
+                                <small class="error-campo" id="error-genero"></small>
+                            </div>
+
+                            <p id="mensajeForm" class="mensaje-form" aria-live="polite"></p>
     
                             <div class="botones">
                                 <button type="submit" class="btn-guardar" id="btnGuardar">Guardar</button>
@@ -88,6 +121,8 @@
                                     <th>CÉDULA</th>
                                     <th>CORREO</th>
                                     <th>TELÉFONO</th>
+                                    <th>EDAD</th>
+                                    <th>GÉNERO</th>
                                     <th>ACCIONES</th>
                                 </tr>
                             </thead>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Villon Iza Gary Alberto">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"rel="stylesheet"/>
@@ -40,30 +40,41 @@
                         <h2 id="tituloForm">Nuevo guía</h2>
                         <p class="subtitulo" id="subtituloForm">Completa todos los campos requeridos.</p>
 
-                        <form id="formGuia">
+                        <form id="formGuia" novalidate>
                             <input type="hidden" id="idGuia">
 
                             <div class="campo">
                                 <label for="nombre">Nombre completo</label>
                                 <input type="text" id="nombre" placeholder="Nombres y apellidos">
+                                <small class="error-campo" id="error-nombre"></small>
                             </div>
 
                             <div class="campo">
                                 <label for="documento">Cédula</label>
-                                <input type="text" id="documento" maxlength="10" placeholder="Documento de identidad" required>
+                                <input type="text" id="documento" maxlength="10" placeholder="Documento de identidad">
+                                <small class="error-campo" id="error-documento"></small>
                             </div> 
                             
                             <div class="campo">
                                 <label for="correo">Correo</label>
-                                <input type="email" id="correo" placeholder="guia@correo.com" required>
+                                <input type="email" id="correo" placeholder="guia@correo.com">
+                                <small class="error-campo" id="error-correo"></small>
                             </div>
 
                             <div class="campo">
                                 <label for="especialidad">Especialidad</label>
-                                <input type="text" id="especialidad" placeholder="Especialidad">
+                                    <select id="especialidad">
+                                    <option value="">Selecciona una opción</option>
+                                    <option value="Trekking y montaña">Trekking y montaña</option>
+                                    <option value="Ecoturismo">Ecoturismo</option>
+                                    <option value="Turismo cultural">Turismo cultural</option>
+                                    <option value="Buceo y snorkel">Buceo y snorkel</option>
+                                    <option value="Aventura y deportes extremos">Aventura y deportes extremos</option>
+                                    <small class="error-campo" id="error-especialidad"></small>
+                                </select>
                             </div>
 
-                            <div class="grupo-idiomas">
+                            <div class="grupo">
                                 <p>Idiomas</p>
                                 <div class="opciones">
                                     <label class="opcion-check">
@@ -81,7 +92,31 @@
                                         Kichwa
                                     </label>
                                 </div>
+                                <small class="error-campo" id="error-idiomas"></small>
                             </div>
+
+                            <div class="grupo">
+                                <p>Nivel de experiencia</p>
+                                <div class="opciones">
+                                    <label class="opcion-check">
+                                        <input type="radio" name="nivel" value="Principiante">
+                                        Principiante
+                                    </label>
+
+                                    <label class="opcion-check">
+                                        <input type="radio" name="nivel" value="Intermedio">
+                                        Intermedio
+                                    </label>
+
+                                    <label class="opcion-check">
+                                        <input type="radio" name="nivel" value="Avanzado">
+                                        Avanzado
+                                    </label>
+                                </div>
+                                <small class="error-campo" id="error-nivel"></small>
+                            </div>
+
+                            <p id="mensajeForm" class="mensaje-form" aria-live="polite"></p>
 
                             <div class="botones">
                                 <button type="submit" class="btn-guardar" id="btnGuardar">Guardar</button>
@@ -107,6 +142,7 @@
                                 <th>CÉDULA</th>
                                 <th>CORREO</th>
                                 <th>ESPECIALIDAD</th>
+                                <th>NIVEL</th>
                                 <th>IDIOMAS</th>
                                 <th>ACCIONES</th>
                             </thead>

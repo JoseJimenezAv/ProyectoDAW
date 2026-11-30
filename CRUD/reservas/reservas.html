@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Romero Cevallos Davis Jesús">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"rel="stylesheet"/>
@@ -34,6 +34,187 @@
                     <h1>Gestión de reservas</h1>
                     <p>Administra la información publicada en la plataforma.</p>
                 </div>
+
+                <!-- TARJETAS DE RESUMEN -->
+                <section class="resumen-reservas">
+                    <article class="tarjeta-resumen">
+                        <div class="icono-resumen icono-total">▣</div>
+                        <div class="dato-resumen">
+                            <p>Total de reservas</p>
+                            <h2 id="totalReservas">0</h2>
+                        </div>
+                    </article>
+
+                    <article class="tarjeta-resumen">
+                        <div class="icono-resumen icono-confirmada">✓</div>
+                        <div class="dato-resumen">
+                            <p>Confirmadas</p>
+                            <h2 id="reservasConfirmadas">0</h2>
+                        </div>
+                    </article>
+
+                    <article class="tarjeta-resumen">
+                        <div class="icono-resumen icono-pendiente">◷</div>
+                        <div class="dato-resumen">
+                            <p>Pendientes</p>
+                            <h2 id="reservasPendientes">0</h2>
+                        </div>
+                    </article>
+
+                    <article class="tarjeta-resumen">
+                        <div class="icono-resumen icono-cancelada">✕</div>
+                        <div class="dato-resumen">
+                            <p>Canceladas</p>
+                            <h2 id="reservasCanceladas">0</h2>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- FORMULARIO DE RESERVAS -->
+                <section class="seccion-formulario" id="seccionFormulario">
+                    <div class="titulo-seccion">
+                        <span>REGISTRO DE INFORMACIÓN</span>
+                        <h2 id="tituloFormulario">Registrar nueva reserva</h2>
+                        <p>Completa los datos del viajero y del servicio turístico.</p>
+                    </div>
+
+                    <form id="formReserva" novalidate>
+                        <div class="formulario-grid">
+                            <div class="grupo-campo">
+                                <label for="nombre">Nombre del viajero</label>
+                                <select id="nombre">
+                                    <option value="">Selecciona un viajero</option>
+                                </select>
+                                <small class="error-campo" id="errorNombre"></small>
+                            </div>
+
+                            <div class="grupo-campo">
+                                <label for="correo">Correo electrónico</label>
+                                <input type="email" id="correo" placeholder="Se completa automáticamente" readonly>
+                                <small class="error-campo" id="errorCorreo"></small>
+                            </div>
+
+                            <div class="grupo-campo">
+                                <label for="telefono">Número de teléfono</label>
+                                <input type="tel" id="telefono" placeholder="Se completa automáticamente" readonly>
+                                <small class="error-campo" id="errorTelefono"></small>
+                            </div>
+
+                            <div class="grupo-campo">
+                                <label for="servicio">Servicio turístico</label>
+                                <select id="servicio">
+                                    <option value="">Selecciona un servicio</option>
+                                    <option value="Excursión">Excursión</option>
+                                    <option value="Guía turístico">Guía turístico</option>
+                                    <option value="Transporte">Transporte</option>
+                                    <option value="Alojamiento">Alojamiento</option>
+                                    <option value="Actividad recreativa">Actividad recreativa</option>
+                                </select>
+                                <small class="error-campo" id="errorServicio"></small>
+                            </div>
+
+                            <div class="grupo-campo">
+                                <label for="fecha">Fecha de reserva</label>
+                                <input type="date" id="fecha">
+                                <small class="error-campo" id="errorFecha"></small>
+                            </div>
+
+                            <div class="grupo-campo">
+                                <label for="personas">Número de personas</label>
+                                <input type="number" id="personas" placeholder="Ej. 2" min="1">
+                                <small class="error-campo" id="errorPersonas"></small>
+                            </div>
+
+                            <div class="grupo-campo campo-completo">
+                                <label>Tipo de reserva</label>
+                                <div class="opciones-radio">
+                                    <label class="opcion-radio">
+                                        <input type="radio" name="tipoReserva" value="Individual">
+                                        Individual
+                                    </label>
+
+                                    <label class="opcion-radio">
+                                        <input type="radio" name="tipoReserva" value="Grupal">
+                                        Grupal
+                                    </label>
+                                </div>
+                                <small class="error-campo" id="errorTipo"></small>
+                            </div>
+
+                            <div class="grupo-campo">
+                                <label for="estado">Estado de la reserva</label>
+                                <select id="estado">
+                                    <option value="Pendiente">Pendiente</option>
+                                    <option value="Confirmada">Confirmada</option>
+                                    <option value="Cancelada">Cancelada</option>
+                                </select>
+                            </div>
+
+                            <div class="grupo-campo campo-completo">
+                                <label class="opcion-checkbox">
+                                    <input type="checkbox" id="aceptarDatos">
+                                    Confirmo que la información ingresada es correcta.
+                                </label>
+                                <small class="error-campo" id="errorAceptacion"></small>
+                            </div>
+                        </div>
+
+                        <p id="mensajeFormulario" class="mensaje-formulario" aria-live="polite"></p>
+
+                        <div class="botones-formulario">
+                            <button type="button" id="btnCancelar" class="btn-cancelar">
+                                Limpiar
+                            </button>
+
+                            <button type="submit" id="btnGuardar" class="btn-guardar">
+                                Registrar reserva
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- TABLA DE RESERVAS -->
+                <section class="seccion-tabla">
+                    <div class="encabezado-tabla">
+                        <div class="titulo-seccion">
+                            <span>CONTROL DE REGISTROS</span>
+                            <h2>Reservas registradas</h2>
+                            <p>Consulta, modifica o elimina las reservas de los viajeros.</p>
+                        </div>
+
+                        <div class="buscador">
+                            <input type="search" id="buscarReserva" placeholder="Buscar por nombre o correo...">
+                        </div>
+                    </div>
+
+                    <div class="tabla-contenedor">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Viajero</th>
+                                    <th>Servicio</th>
+                                    <th>Fecha</th>
+                                    <th>Personas</th>
+                                    <th>Tipo</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tablaReservas">
+                                <tr>
+                                    <td colspan="8" class="vacio-tabla">
+                                        Todavía no existen reservas registradas.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pie-tabla">
+                        <p id="contadorTabla">Mostrando 0 reservas</p>
+                    </div>
+                </section>
             </div>    
         </div>
     </main>
