@@ -163,16 +163,36 @@ main{
     margin: 2px 0 18px;
 }
 
-.campo{
+.campo,
+.grupo-opciones{
     display: flex;
     flex-direction: column;
     gap: 6px;
     margin-bottom: 14px;
 }
 
-.campo label{
+.campo label,
+.grupo-opciones p{
     font-size: 11px;
     font-weight: 700;
+}
+
+.opciones{
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.opcion-check{
+    width: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--fuente-principal);
+    font-weight: 400;
+    font-size: 11px;
+    color: var(--color-gris);
 }
 
 .campo input,
@@ -287,3 +307,22 @@ td{
     text-align: center;
     color: var(--color-gris);
 }
+
+.error-campo{
+    font-size: 11px;
+    color: #C83D3D;
+}
+
+.campo input.campo-invalido{
+    border-color: #C83D3D;
+    background-color: #FEF6F5;
+}
+
+.mensaje-form{
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mensaje-form.error{ color: #C83D3D; }
+.mensaje-form.exito{ color: #348657; }

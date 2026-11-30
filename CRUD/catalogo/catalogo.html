@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Lascano Bastidas Sebastian Eddite">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"rel="stylesheet"/>
@@ -39,88 +39,104 @@
                     <section class="tarjeta">
                         <h2 id="tituloForm">Nuevo viaje</h2>
                         <p class="subtitulo" id="subtituloForm">Completa todos los campos requeridos.</p>
-                        <form id="formCatalogo">
+                        <form id="formCatalogo" novalidate>
                             <input type="hidden" id="idViaje">
                             <div class="campo">
                                 <label for="titulo">Nombre del paquete</label>
-                                <input type="text" id="titulo" placeholder="Ej. Aventura en el Chimborazo" required>
+                                <input type="text" id="titulo" placeholder="Ej. Aventura en el Chimborazo">
+                                <small class="error-campo" id="error-titulo"></small>
                             </div>
 
                             <div class="campo">
                                 <label for="empresa">Empresa organizadora</label>
-                                <select id="empresa" required>
+                                <select id="empresa">
                                     <option value="">Selecciona una opción</option>
                                     <option value="ANDES TREK EC">ANDES TREK EC</option>
                                     <option value="Galapagos Explorer">Galapagos Explorer</option>
                                     <option value="Amazonia Tours">Amazonia Tours</option>
                                 </select>
+                                <small class="error-campo" id="error-empresa"></small>
                             </div>
 
                             <div class="campo">
                                 <label for="ubicacion">Ubicación</label>
-                                <input type="text" id="ubicacion" placeholder="Ej. Reserva Chimborazo · Sierra" required>
+                                <input type="text" id="ubicacion" placeholder="Ej. Reserva Chimborazo · Sierra">
+                                <small class="error-campo" id="error-ubicacion"></small>
                             </div>
 
                             <div class="campo">
                                 <label for="region">Región</label>
-                                <select id="region" required>
+                                <select id="region">
                                     <option value="">Selecciona una opción</option>
                                     <option value="costa">costa</option>
                                     <option value="sierra">sierra</option>
                                     <option value="amazonia">amazonia</option>
                                     <option value="galapagos">galapagos</option>
+                                    <small class="error-campo" id="error-region"></small>
                                 </select>
                             </div>
 
                             <div class="campo">
                                 <label for="dias">Duración en días</label>
-                                <input type="number" id="dias" min="1" placeholder="Ej. 3" required>
+                                <input type="number" id="dias" min="1" placeholder="Ej. 3">
+                                <small class="error-campo" id="error-dias"></small>
                             </div>
 
                             <div class="campo">
                                 <label for="precio">Precio por persona ($)</label>
-                                <input type="number" id="precio" step="0.01" min="0" placeholder="329" required>
+                                <input type="number" id="precio" step="0.01" min="0" placeholder="329">
+                                <small class="error-campo" id="error-precio"></small>
                             </div>
 
                             <div class="campo">
                                 <label for="imagen">URL de foto principal</label>
-                                <input type="url" id="imagen" placeholder="https://..." required>
+                                <input type="url" id="imagen" placeholder="https://...">
+                                <small class="error-campo" id="error-imagen"></small>
                             </div>
 
                             <div class="campo">
                                 <label for="imagenes">URLs de 4 fotos de galería (una por línea)</label>
-                                <textarea id="imagenes" rows="4" placeholder="https://...&#10;https://...&#10;https://...&#10;https://..." required></textarea>
+                                <textarea id="imagenes" rows="4" placeholder="https://...&#10;https://...&#10;https://...&#10;https://..."></textarea>
+                                <small class="error-campo" id="error-imagenes"></small>
                             </div>
 
                             <div class="campo">
                                 <label for="subtitulo">Subtítulo / Frase corta</label>
-                                <input type="text" id="subtitulo" placeholder="Una aventura por encima de las nubes" required>
+                                <input type="text" id="subtitulo" placeholder="Una aventura por encima de las nubes">
+                                <small class="error-campo" id="error-subtitulo"></small>
                             </div>
 
                             <div class="campo">
                                 <label for="descripcion">Descripción</label>
-                                <textarea id="descripcion" rows="4" placeholder="Una expedición inolvidable..." required></textarea>
+                                <textarea id="descripcion" rows="4" placeholder="Una expedición inolvidable..."></textarea>
+                                <small class="error-campo" id="error-descripcion"></small>
                             </div>
 
                             <div class="campo">
                                 <label for="actividades">Actividades principales (separadas por coma)</label>
-                                <input type="text" id="actividades" placeholder="Trekking guiado, Paisajes volcánicos" required>
+                                <input type="text" id="actividades" placeholder="Trekking guiado, Paisajes volcánicos">
+                                <small class="error-campo" id="error-actividades"></small>
                             </div>
 
                             <div class="campo">
                                 <label for="lugarEncuentro">Lugar de encuentro</label>
-                                <input type="text" id="lugarEncuentro" placeholder="Plaza San Francisco, Riobamba" required>
+                                <input type="text" id="lugarEncuentro" placeholder="Plaza San Francisco, Riobamba">
+                                <small class="error-campo" id="error-lugarEncuentro"></small>
                             </div>
 
                             <div class="campo">
                                 <label for="detalleEncuentro">Detalle del encuentro</label>
-                                <input type="text" id="detalleEncuentro" placeholder="Salida a las 07:00" required>
+                                <input type="text" id="detalleEncuentro" placeholder="Salida a las 07:00">
+                                <small class="error-campo" id="error-detalleEncuentro"></small>
                             </div>
 
                             <div class="campo">
                                 <label for="guiaNombre">Guía asignado</label>
-                                <select id="guiaNombre" required></select>
+                                <select id="guiaNombre"></select>
+                                <small class="error-campo" id="error-guiaNombre"></small>
                             </div>
+
+                            <p id="mensajeForm" class="mensaje-form" aria-live="polite"></p>
     
                             <div class="botones">
                                 <button type="submit" class="btn-guardar" id="btnGuardar">Guardar</button>

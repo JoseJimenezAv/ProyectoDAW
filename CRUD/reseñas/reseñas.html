@@ -2,13 +2,111 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Reyes Bohorquez Jeremy Alexander">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"rel="stylesheet"/>
     <link rel="stylesheet" href="../../globales/base.css">
     <link rel="stylesheet" href="reseñas.css">
     <title>Panel de Administración</title>
+    <style>
+        .filtros{
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:flex-end;
+            align-items:center;
+            gap:12px 24px;
+        }
+
+        .grupo-filtro{
+            display:flex;
+            align-items:center;
+            gap:8px;
+        }
+
+        .filtros label{
+            font-size:14px;
+            font-weight:700;
+        }
+
+        .filtros select{
+            padding:8px 12px;
+            border:1px solid var(--color-arena-borde);
+            border-radius: 12px;
+            background:var(--color-blanco);
+            color:var(--color-verde);
+            font-family: var(--fuente-principal);
+            cursor:pointer;
+        }
+
+        #filtro-estrellas,
+        #filtro-orden{
+            min-width:130px;
+        }
+
+        .barra-herramientas{
+            display:flex;
+            flex-wrap:wrap;
+            align-items:center;
+            justify-content:space-between;
+            gap:12px;
+            margin:8px 0 16px;
+        }
+
+        .busqueda input{
+            width:100%;
+            min-width:240px;
+            padding:10px 12px;
+            border:1px solid var(--color-arena-borde);
+            border-radius: 12px;
+            background: var(--color-blanco);
+            color: var(--color-verde);
+            font-family: var(--fuente-principal);
+            font-size:13px;
+        }
+
+        .tabla-contenedor{
+            overflow-x:auto;
+            background:var(--color-blanco);
+            border:1px solid var(--color-arena-borde);
+            border-radius: 12px;
+        }
+
+        table{
+            width:100%;
+            min-width:680px;
+            border-collapse:collapse;
+        }
+
+        th,
+        td{
+            padding:12px 16px;
+            text-align:left;
+            border-bottom:1px solid var(--color-arena-borde);
+            font-size:13px;
+            font-family: var(--fuente-principal);
+        }
+
+        th{
+            font-size:12px;
+            color:var(--color-gris);
+        }
+
+        tbody tr:nth-child(even){
+            background: #FBF8F1;
+        }
+
+        td:last-child{
+            white-space:nowrap;
+        }
+
+        .sin-datos{
+            font-family: var(--fuente-principal);
+            padding:24px;
+            text-align:center;
+            color:var(--color-gris);
+        }
+    </style>
 </head>
 <body>
     <main>
@@ -33,6 +131,120 @@
                     <span>PANEL DE ADMINISTRACIÓN</span>
                     <h1>Gestión de reseñas</h1>
                     <p>Administra la información publicada en la plataforma.</p>
+                </div>
+
+                <p id="aviso-operacion" class="mensaje-exito" role="status" hidden></p>
+
+                <div class="barra-herramientas">
+                    <div class="busqueda">
+                        <label for="buscar" class="solo-lectores">Buscar reseñas</label>
+                        <input type="text" id="buscar" placeholder="Buscar por nombre o viaje...">
+                    </div>
+                    <button id="btn-nueva-resena" class="boton-nuevo" type="button" aria-expanded="false" aria-controls="panel-nueva-resena">Nueva reseña</button>
+                </div>
+
+                <section id="panel-nueva-resena" class="panel-resena" aria-labelledby="titulo-panel" hidden>
+                    <div class="panel-encabezado">
+                        <h2 id="titulo-panel">Nueva reseña</h2>
+                        <button type="button" id="btn-cerrar-panel" class="btn-cerrar" aria-label="Cerrar formulario">
+                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                <path d="M6 6l12 12M18 6L6 18"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <form id="form-resena" class="formulario" novalidate>
+                        <input type="hidden" id="id-edicion" name="id-edicion">
+                        
+                        <div class="campo">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre">
+                            <span class="error" id="error-nombre" aria-live="polite"></span>
+                        </div>
+
+                        <div class="campo">
+                            <label for="correo">Correo</label>
+                            <input type="text" id="correo" name="correo" placeholder="tu@correo.com" inputmode="email">
+                            <span class="error" id="error-correo" aria-live="polite"></span>
+                        </div>
+
+                        <div class="campo campo-completo">
+                            <label for="viaje">Viaje reseñado</label>
+                            <select id="viaje" name="viaje">
+                                <option value="">Selecciona un viaje</option>
+                            </select>
+                            <span class="error" id="error-viaje" aria-live="polite"></span>
+                        </div>
+
+                        <div class="campo campo-completo">
+                            <span class="etiqueta-grupo">Calificación</span>
+                            <div class="opciones" id="grupo-calificacion">
+                                <label><input type="radio" name="calificacion" value="1"> 1 ★</label>
+                                <label><input type="radio" name="calificacion" value="2"> 2 ★</label>
+                                <label><input type="radio" name="calificacion" value="3"> 3 ★</label>
+                                <label><input type="radio" name="calificacion" value="4"> 4 ★</label>
+                                <label><input type="radio" name="calificacion" value="5"> 5 ★</label>
+                            </div>
+                            <span class="error" id="error-calificacion" aria-live="polite"></span>
+                        </div>
+
+                        <div class="campo">
+                            <label for="fecha">Fecha del viaje</label>
+                            <input type="date" id="fecha" name="fecha">
+                            <span class="error" id="error-fecha" aria-live="polite"></span>
+                        </div>
+
+                        <div class="campo">
+                            <span class="etiqueta-grupo">¿Lo recomendarías?</span>
+                            <div class="opciones" id="grupo-recomienda">
+                                <label><input type="radio" name="recomienda" value="Sí"> Sí</label>
+                                <label><input type="radio" name="recomienda" value="No"> No</label>
+                            </div>
+                            <span class="error" id="error-recomienda" aria-live="polite"></span>
+                        </div>
+
+                        <div class="campo campo-completo">
+                            <span class="etiqueta-grupo">Aspectos destacados</span>
+                            <div class="opciones" id="grupo-aspectos">
+                                <label><input type="checkbox" name="aspectos" value="Atención"> Atención</label>
+                                <label><input type="checkbox" name="aspectos" value="Puntualidad"> Puntualidad</label>
+                                <label><input type="checkbox" name="aspectos" value="Precio"> Precio</label>
+                                <label><input type="checkbox" name="aspectos" value="Seguridad"> Seguridad</label>
+                            </div>
+                            <span class="error" id="error-aspectos" aria-live="polite"></span>
+                        </div>
+
+                        <div class="campo campo-completo">
+                            <label for="comentario">Comentario</label>
+                            <textarea id="comentario" name="comentario" rows="4" placeholder="Cuéntanos tu experiencia (mínimo 20 caracteres)"></textarea>
+                            <span class="error" id="error-comentario" aria-live="polite"></span>
+                        </div>
+
+                        <p id="mensaje-formulario" class="campo-completo" hidden></p>
+
+                        <div class="acciones">
+                            <button type="button" id="btn-cancelar" class="boton-secundario">Cancelar</button>
+                            <button type="submit" class="boton-principal">Publicar reseña</button>
+                        </div>
+                    </form>
+                </section>
+
+                <div class="tabla-contenedor">
+                    <table>
+                        <caption class="solo-lectores">Reseñas guardadas en este navegador</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Nombre</th>
+                                <th scope="col">Viaje</th>
+                                <th scope="col">Calificación</th>
+                                <th scope="col">Fecha del viaje</th>
+                                <th scope="col">¿Recomienda?</th>
+                                <th scope="col">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-cuerpo"></tbody>
+                    </table>
+                    <p id="sin-datos" class="sin-datos" style="margin:0;">Aún no hay reseñas guardadas.</p>
                 </div>
             </div>    
         </div>

@@ -1,0 +1,344 @@
+/* =====================================
+   ENCABEZADO DE CONTACTO
+===================================== */
+
+.contacto-intro{
+    width: 100%;
+    min-height: 327px;
+    padding-top: 85px;
+    padding-right: 24px;
+    padding-bottom: 70px;
+    padding-left: 24px;
+    background-color: var(--cat-fondo-portada);
+    border-bottom: 1px solid var(--cat-borde);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.contacto-intro span{
+    font-family: var(--fuente-principal);
+    font-weight: 800;
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 1.92px;
+    color: var(--cat-marca);
+}
+
+.contacto-intro > h1{
+    max-width: 1291px;
+    min-height: 68px;
+    margin-bottom: 12px;
+    font-family: var(--fuente-titulos);
+    font-weight: 400;
+    font-size: 58px;
+    line-height: 68.4px;
+    letter-spacing: -2.61px;
+    color: var(--cat-titulo);
+}
+
+.contacto-intro > p{
+    max-width: 660px;
+    min-height: 54px;
+    font-family: var(--fuente-principal);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 27.2px;
+    color: var(--cat-titulo);
+}
+
+/* =====================================
+   CONTENEDOR PRINCIPAL
+===================================== */
+.contacto-contenedor{
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: 28px;
+    align-items: start;
+    width: 100%;
+    max-width: 1240px;
+    padding-top: 32px;
+    padding-bottom: 88px;
+    margin: 0 auto;
+    font-family: var(--fuente-principal);
+}
+
+
+/* =====================================
+   FORMULARIO
+===================================== */
+.contacto-formulario{
+    width: 100%;
+    padding: 28px;
+    border-radius: 17px;
+    background-color: var(--cat-fondo-caja);
+    border: 2px solid var(--cat-borde);
+}
+
+.contacto-formulario > h2{
+    margin-bottom: 6px;
+    font-family: var(--fuente-titulos);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 26px;
+    color: var(--cat-titulo);
+}
+
+.formulario-descripcion{
+    margin-bottom: 20px;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 19.5px;
+    color: var(--cat-texto);
+}
+
+.formulario-fila{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.campo{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.campo label{
+    font-family: var(--fuente-principal);
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--cat-titulo);
+}
+
+.campo input,
+.campo select,
+.campo textarea{
+    width: 100%;
+    padding: 0 10px;
+    border-radius: 8px;
+    background-color: var(--cat-fondo-caja);
+    border: 2px solid var(--cat-borde);
+    font-family: var(--fuente-principal);
+    font-size: 12px;
+    color: var(--color-gris);
+    outline: none;
+}
+
+.campo input,
+.campo select{
+    height: 40px;
+}
+
+.campo select{
+    color: var(--cat-texto);
+    cursor: pointer;
+}
+
+.campo textarea{
+    height: 120px;
+    min-height: 120px;
+    padding: 10px;
+    resize: vertical;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus{
+    border-color: var(--color-turquesa-oscuro);
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder{
+    color: var(--cat-texto);
+}
+
+
+/* =====================================
+   BOTON DEL FORMULARIO
+===================================== */
+.btn-enviar{
+    width: auto;
+    height: 38px;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    font-size: 11px;
+    color: var(--color-blanco);
+    border: none;
+    border-radius: 9px;
+    background-color: var(--color-naranja);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-enviar:hover{
+    background-color: #fc5635;
+}
+
+.btn-enviar span{
+    font-size: 14px;
+}
+
+/* =====================================
+   MENSAJE DE CONFIRMACION
+===================================== */
+#mensaje-confirmacion{
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 19.5px;
+    color: var(--color-verde);
+}
+
+#mensaje-confirmacion.error{
+    color: #C0392B;
+}
+
+/* =====================================
+   COLUMNA DE INFORMACION
+===================================== */
+.contacto-informacion{
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+}
+
+/* =====================================
+   TARJETA CONTACTO DIRECTO
+===================================== */
+.tarjeta-contacto{
+    width: 100%;
+    padding: 28px;
+    border-radius: 17px;
+    background-color: #1F4D3A;
+    color: var(--color-blanco);
+}
+
+.contacto-subtitulo{
+    display: block;
+    font-weight: 800;
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 1.92px;
+    color: #91E2D9;
+}
+
+.tarjeta-contacto > h2{
+    margin: 6px 0 14px;
+    font-family: var(--fuente-titulos);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 26px;
+    color: var(--color-blanco);
+}
+
+.dato-contacto{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.icono-contacto{
+    width: 26px;
+    font-size: 18px;
+    text-align: center;
+    color: #91E2D9;
+}
+
+.dato-contacto h3{
+    margin-bottom: 3px;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--color-blanco);
+}
+
+.dato-contacto p{
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+    color: #D4E5DD;
+}
+
+/* =====================================
+   PREGUNTAS FRECUENTES
+===================================== */
+
+.preguntas-frecuentes{
+    width: 100%;
+}
+
+.preguntas-titulo{
+    margin-bottom: 8px;
+    font-family: var(--fuente-titulos);
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 20.1px;
+    color: var(--cat-titulo);
+}
+
+.lista-preguntas{
+    display: flex;
+    flex-direction: column;
+}
+
+.pregunta{
+    border-bottom: 1px solid var(--cat-borde);
+}
+
+.pregunta-boton{
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: left;
+    font-family: var(--fuente-principal);
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 19.5px;
+    color: var(--cat-titulo);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.pregunta-boton:hover{
+    color: var(--color-naranja);
+}
+
+.signo-pregunta{
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.pregunta.activa .signo-pregunta{
+    transform: rotate(45deg);
+}
+
+.respuesta{
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+}
+
+.respuesta p{
+    padding: 0 8px 16px 2px;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 19.5px;
+    color: var(--cat-texto);
+}

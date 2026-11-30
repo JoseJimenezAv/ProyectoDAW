@@ -303,3 +303,24 @@ td{
     text-align: center;
     color: var(--color-gris);
 }
+
+.error-campo{
+    font-size: 11px;
+    color: #C83D3D;
+}
+
+.campo input.campo-invalido,
+.campo select.campo-invalido,
+.campo textarea.campo-invalido{
+    border-color: #C83D3D;
+    background-color: #FEF6F5;
+}
+
+.mensaje-form{
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mensaje-form.error{ color: #C83D3D; }
+.mensaje-form.exito{ color: #348657; }
