@@ -1,14 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Esteban Daniel Herrera Gamboa">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet"/>
     <link rel="stylesheet" href="../../globales/base.css">
     <link rel="stylesheet" href="empresas.css">
-    <title>Panel de Administración</title>
+    <title>Panel de Administración - Empresas</title>
+
 </head>
 <body>
     <main>
@@ -17,27 +19,170 @@
             <nav class="slidebar-opciones">
                 <a href="../reservas/reservas.html">Reservas</a>
                 <a href="../catalogo/catalogo.html">Catálogo</a>
-                <a href="../empresas/empresas.html"  class="active">Empresas</a>
+                <a href="../empresas/empresas.html" class="active">Empresas</a>
                 <a href="../guias/guias.html">Guías</a>
                 <a href="../viajeros/viajeros.html">Viajeros</a>
                 <a href="../reseñas/reseñas.html">Reseñas</a>
             </nav>
         </div>
-
         <div class="contenedor">
             <div class="navBar">
                 <button type="button" id="btnCerrarSesion">Cerrar sesión</button>
             </div>
             <div class="contenido">
-                <div class="encabezado">
-                    <span>PANEL DE ADMINISTRACIÓN</span>
-                    <h1>Gestión de empresas</h1>
-                    <p>Administra la información publicada en la plataforma.</p>
+                <div class="encabezado-fila">
+                    <div class="encabezado">
+                        <span>PANEL DE ADMINISTRACIÓN</span>
+                        <h1>Gestión de empresas</h1>             
+                        <p>Administra la información publicada en la plataforma.</p>
+        </div>
+        <div class="contador">
+            <b id="contadorRegistros">0</b>
+            <span id="textoContador">registros</span>
+        </div>
+    </div>
+    <div class="grid-crud">
+        <!--  FORMULARIO (Crear / Actualizar) -->
+            <section class="tarjeta tarjeta-form">
+            <div class="tarjeta-titulo">
+                <span class="icono-titulo">+</span>
+                <div>
+                    <h2 id="tituloFormulario">Nueva empresa</h2>
+                    <p>Completa todos los campos requeridos.</p>
                 </div>
-            </div>    
+            </div>
+            <form id="formEmpresa" novalidate autocomplete="off">
+                <div class="fila-campos">
+                    <div class="campo">
+                        <label for="razonSocial">Razón social</label>
+                        <input type="text" id="razonSocial" name="razonSocial" placeholder="Nombre legal de la empresa">
+                        <small class="error" id="error-razonSocial"></small>
+                    </div>
+                    <div class="campo">
+                        <label for="ruc">RUC (13 dígitos)</label>
+                        <input type="text" id="ruc" name="ruc" placeholder="1790012345001">
+                        <small class="error" id="error-ruc"></small>
+                    </div>
+                </div>
+                <div class="fila-campos">
+                    <div class="campo">
+                        <label for="correo">Correo</label>
+                        <input type="text" id="correo" name="correo" placeholder="contacto@empresa.ec">
+                        <small class="error" id="error-correo"></small>
+                    </div>
+                    <div class="campo">
+                        <label for="telefono">Teléfono</label>
+                        <input type="text" id="telefono" name="telefono" placeholder="02 200 0000">
+                        <small class="error" id="error-telefono"></small>
+                    </div>
+                </div>
+                <div class="fila-campos">
+                    <div class="campo">
+                        <label for="provincia">Provincia</label>
+                        <select id="provincia" name="provincia">
+                            <option value="">Selecciona una opción</option>
+                            <option>Azuay</option>
+                            <option>Bolívar</option>
+                            <option>Cañar</option>
+                            <option>Carchi</option>
+                            <option>Chimborazo</option>
+                            <option>Cotopaxi</option>
+                            <option>El Oro</option>
+                            <option>Esmeraldas</option>
+                            <option>Galápagos</option>
+                            <option>Guayas</option>
+                            <option>Imbabura</option>
+                            <option>Loja</option>
+                            <option>Los Ríos</option>
+                            <option>Manabí</option>
+                            <option>Morona Santiago</option>
+                            <option>Napo</option>
+                            <option>Orellana</option>
+                            <option>Pastaza</option>
+                            <option>Pichincha</option>
+                            <option>Santa Elena</option>
+                            <option>Santo Domingo de los Tsáchilas</option>
+                            <option>Sucumbíos</option>
+                            <option>Tungurahua</option>
+                            <option>Zamora Chinchipe</option>
+                        </select>
+                        <small class="error" id="error-provincia"></small>
+                    </div>
+                </div>
+                    <div class="campo">
+                        <span class="etiqueta">Tamaño</span>
+                        <div class="opciones">
+                            <label class="opcion"><input type="radio" name="tamano" value="Micro"> Micro</label>
+                            <label class="opcion"><input type="radio" name="tamano" value="Pequeña"> Pequeña</label>
+                        </div>
+                        <small class="error" id="error-tamano"></small>
+                    </div>
+                    <div class="campo">
+                        <span class="etiqueta">Tipos de viaje que ofrece</span>
+                        <div class="opciones">
+                            <label class="opcion"><input type="checkbox" name="tipos" value="Aventura"> Aventura</label>
+                            <label class="opcion"><input type="checkbox" name="tipos" value="Playa"> Playa</label>
+                            <label class="opcion"><input type="checkbox" name="tipos" value="Cultural"> Cultural</label>
+                            <label class="opcion"><input type="checkbox" name="tipos" value="Ecoturismo"> Ecoturismo</label>
+                        </div>
+                        <small class="error" id="error-tipos"></small>
+                    </div>
+                    <div class="fila-campos">
+                        <div class="campo">
+                            <label for="fecha">Fecha de fundación</label>
+                            <input type="date" id="fecha" name="fecha">
+                            <small class="error" id="error-fecha"></small>
+                        </div>
+                    </div>
+                    <div class="campo">
+                        <label for="descripcion">Descripción</label>
+                        <textarea id="descripcion" name="descripcion" rows="4" placeholder="Presentación de la empresa"></textarea>
+                        <small class="error" id="error-descripcion"></small>
+                    </div>
+                    <div class="botones-form">
+                        <button type="submit" class="btn-guardar" id="btnGuardar">Guardar</button>
+                        <button type="button" class="btn-limpiar" id="btnLimpiar">Limpiar</button>
+                        <button type="button" class="btn-limpiar", id="btnCancelarEdicion" hidden>Cancelar edición</button>
+                    </div>
+                    <p class="mensaje-form" id="mensajeForm" aria-live="polite"></p>
+                </form>
+            </section>
+            <!-- ===== TABLA (Leer / Actualizar / Eliminar) ===== -->
+                <section class="tarjeta tarjeta-tabla">
+                <div class="tabla-cabecera">
+                    <div>
+                        <h2>Registros</h2>
+                        <p>Consulta y administra la información guardada.</p>
+                    </div>
+                    <div class="buscador">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        <input type="text" id="buscador" placeholder="Buscar...">
+                    </div>
+                </div>
+                <div class="tabla-scroll">
+                    <table class="tabla-empresas">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Razón social</th>
+                                <th>RUC</th>
+                                <th>Provincia</th>
+                                <th>Tamaño</th>
+                                <th>Correo</th>
+                                <th class="col-acciones">Acciones</th>
+                            </tr>
+                        </thead>
+                            <tbody id="tablaCuerpo"></tbody>
+                        </table>
+                    </div>
+                    </section>
+                </div>
+            </div>
         </div>
     </main>
 
     <script src="empresas.js"></script>
+
+
 </body>
 </html>

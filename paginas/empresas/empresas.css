@@ -11,6 +11,18 @@
 
 }
 
+body.dark-mode{
+    --color-fondo: var(--cat-fondo-pagina);
+    --color-tarjeta: var(--cat-fondo-caja);
+    --color-borde: var(--cat-borde);
+    --color-titulo: var(--cat-titulo);
+    --color-texto: var(--cat-texto);
+    --color-primario: var(--cat-marca);
+    --color-primario-suav: var(--cat-fondo-chip);
+    --color-contacto: #16231E;
+    --color-texto-hover: #16231E;
+}
+
 .main{
 
     margin: 0 auto;
@@ -97,6 +109,10 @@
     font-size: 16px;
 }
 
+#filtroProvincia{
+        font-family: Arial, sans-serif;
+}
+
 .tags {
     display: flex;
     flex-wrap: wrap;
@@ -136,6 +152,9 @@
     margin: 0;
 }
 
+.company-card[hidden] {
+    display: none;
+}
 
 
 
@@ -146,7 +165,7 @@
     padding: 0.79rem 1rem;
 
     background-color: var(--color-tarjeta);
-    border: 1px solid cadetblue;
+    border: 1px solid var(--color-primario);
 
     border-radius: 5px;
     color: cadetblue;
@@ -163,7 +182,7 @@
 
 .btn:hover{
     background-color: var(--color-primario);
-    color: white;
+    color: var(--color-texto-hover);
 }
 
 
@@ -178,7 +197,7 @@
 }
 
 .barra-filtros b{
-    color: #333000;
+    color: var(--color-titulo);
 }
 
 .barra-filtros select{
@@ -189,6 +208,7 @@
     background-color: var(--color-tarjeta);
     font-family: innherit;
     font-size: 0.85rem;
+    color: var(--color-titulo);
 }
 
 /*-------*/
