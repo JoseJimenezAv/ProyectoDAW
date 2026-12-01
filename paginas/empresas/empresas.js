@@ -35,7 +35,7 @@ const ICONO_TELEFONO =
         panel.appendChild(crearLinea(ICONO_CORREO, datos.correo));
     }else{
         const aviso = document.createElement("p");
-        aviso.textContent = "Concacto no disponible";
+        aviso.textContent = "Contacto no disponible";
         panel.appendChild(aviso);
     }
     return panel;
@@ -60,3 +60,45 @@ const ICONO_TELEFONO =
         boton.setAttribute("aria-expanded", String(visible));
     })
   })
+
+
+
+
+  //filtro de provincia y contador
+  const tarjetas = document.querySelectorAll(".company-card");
+  const filtroProvincia = document.getElementById("filtroProvincia");
+  const contadorEmpresas = document.getElementById("contadorEmpresas");
+  const textoContador = document.getElementById("textoContador");
+
+  function provinciaDe(tarjeta){
+    return tarjeta.querySelector(".location").textContent.split(",")[0].trim();
+  }
+
+  const provincias = Array.from(new Set(Array.from(tarjetas).map(provinciaDe))).sort(function(a,b){return a.localeCompare(b, "es");});
+
+
+  //llenar el selector con provincia
+  provincias.forEach(function(provincia){
+    const opcion = document.createElement("option");
+    opcion.value = provincia;
+    opcion.textContent = provincia;
+    filtroProvincia.appendChild(opcion);
+
+  });
+
+  function filtrarEmpresas(){
+    const seleccionada = filtroProvincia.value;
+    let visibles = 0;
+
+    tarjetas.forEach(function(tarjeta){
+      const coincide = seleccionada === "" || provinciaDe(tarjeta) === seleccionada;
+      tarjeta.hidden = !coincide;
+      if(coincide) visibles++;
+    });
+
+    contadorEmpresas.textContent = visibles;
+    textoContador.textContent = visibles === 1 ? "empresa encontrada" : "empresas encontradas";
+  }
+
+  filtroProvincia.addEventListener("change", filtrarEmpresas);
+  filtrarEmpresas();
